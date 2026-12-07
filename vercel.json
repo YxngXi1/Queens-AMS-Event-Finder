@@ -7,12 +7,12 @@
     },
     "campus-map": {
       "root": "artifacts/campus-map",
-      "framework": "vite"
-    },
-    "mockup-sandbox": {
-      "root": "artifacts/mockup-sandbox",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
     }
   },
-  "rewrites": []
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api-server" } },
+    { "source": "/(.*)", "destination": { "service": "campus-map" } }
+  ]
 }
